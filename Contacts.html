@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amizan Medical Services</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Slideshow */
+  .slideshow {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .slide.active { opacity: 1; }
+
+  /* Default dimmed slides */
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(70%); /* default dim */
+  }
+
+  /* Make Theatre3 slightly darker */
+  .slide img[alt="Operating theatre 3"] {
+    filter: brightness(60%);
+  }
+
+  /* Tagline */
+  .tagline {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+  }
+
+  .tagline h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    margin: 0 0 12px 0;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.6);
+  }
+
+  .tagline p {
+    font-size: 18px;
+    margin: 0;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  /* Logo over slideshow */
+  .logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    height: 250px; /* EXTRA BIG logo */
+    width: auto;
+    z-index: 3;
+  }
+
+  /* Navigation over slideshow */
+  nav {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    z-index: 3;
+    display: flex;
+    gap: 25px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  nav a:hover { opacity: 0.8; transform: scale(1.05); }
+
+  /* Sections */
+  section { padding: 100px 40px; min-height: 100vh; }
+  #about { background-color: #e6f7ff; }
+  #products { background-color: #f9f9f9; }
+  #contacts { background-color: #eef6ff; }
+
+  /* Contact image styling */
+  .contact-img {
+    width: 60%;
+    max-width: 500px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px; /* optional for style */
+  }
+
+  /* Responsive */
+  @media (max-width: 768px){
+    .logo { height: 180px; top: 15px; left: 15px; }
+    nav { gap: 15px; right: 15px; top: 20px; flex-direction: column; }
+    section { padding: 80px 20px; }
+  }
+
+  @media (max-width: 480px){
+    .logo { height: 130px; top: 10px; left: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slideshow">
+  <div class="slides">
+    <div class="slide active"><img src="images/Theatre1.jpg" alt="Operating theatre 1"></div>
+    <div class="slide"><img src="images/Theatre2.jpg" alt="Operating theatre 2"></div>
+    <div class="slide"><img src="images/Theatre3.jpg" alt="Operating theatre 3"></div>
+  </div>
+
+  <!-- Logo over slideshow -->
+  <img src="images/1234.png" alt="Amizen Logo" class="logo">
+
+  <!-- Navigation over slideshow -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#about">About us</a>
+    <a href="#contacts">Contacts</a>
+    <a href="#products">Products</a>
+  </nav>
+
+  <!-- Tagline over slideshow -->
+  <div class="tagline">
+    <h1>Amicable Innovation Technology</h1>
+    <p>Precision devices • Trusted supply • Patient-first solutions</p>
+  </div>
+</div>
+
+<section id="home"></section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>Amizen Medical Solutions is a team player in the medical industry...</p>
+</section>
+
+<section id="products">
+  <h2>Products</h2>
+  <p>Our products and offerings...</p>
+</section>
+
+<section id="contacts">
+  <h2>Contact Us</h2>
+  <p>Email: AmizenMed.co.za</p>
+  <p>Tel: (011) 968 2372</p>
+  <img src="images/contact.jpg" alt="Contact" class="contact-img">
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+setInterval(() => {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}, 3000);
+</script>
+
+</body>
+</html>

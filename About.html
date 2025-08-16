@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amizan Medical Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary-color: #004d99;
+    --secondary-color: #e6f7ff;
+    --text-color: #333333;
+    --light-text-color: #ffffff;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --border-color: #e0e0e0;
+    --font-family-sans: 'Poppins', sans-serif;
+  }
+
+  /* --- Base Styles --- */
+  body {
+    margin: 0;
+    font-family: var(--font-family-sans);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+
+  section {
+    padding: 100px 80px;
+    box-sizing: border-box;
+  }
+
+  section:nth-of-type(even) {
+    background-color: var(--secondary-color);
+  }
+
+  section:nth-of-type(odd) {
+    background-color: var(--card-background);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1rem;
+    max-width: 800px;
+    margin: 0 auto 1rem auto;
+    text-align: center;
+  }
+
+  /* --- Header & Navigation --- */
+  .slideshow {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+  }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(60%);
+  }
+
+  .logo {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    height: 120px;
+    width: auto;
+    z-index: 3;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.05);
+  }
+
+  nav {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  nav a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+  }
+
+  .nav-contact-img {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    vertical-align: middle;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
+
+  .tagline {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+    max-width: 800px;
+  }
+
+  .tagline h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin: 0 0 0.5rem 0;
+    color: var(--light-text-color);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .tagline p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    font-weight: 400;
+  }
+
+  /* --- About Us Section --- */
+  #about .intro-text {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+  }
+
+  .about-content-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .about-card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    flex: 1 1 300px;
+    max-width: 400px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .about-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .about-card h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .about-card h3 i {
+    margin-right: 10px;
+  }
+
+  .about-card p {
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .quote-box {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    padding: 40px;
+    margin: 5rem auto;
+    max-width: 900px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  .quote-box p {
+    font-style: italic;
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .quote-box p:last-of-type {
+    margin-top: 1rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* --- Contacts Section --- */
+  #contacts {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    text-align: center;
+  }
+
+  #contacts h2 {
+    color: var(--light-text-color);
+  }
+
+  .contact-img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .contact-img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 2rem;
+  }
+
+  .contact-info a {
+    color: var(--light-text-color);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 400;
+    transition: transform 0.2s ease;
+  }
+
+  .contact-info a:hover {
+    transform: scale(1.05);
+    text-decoration: underline;
+  }
+
+  .contact-info i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+  }
+
+  /* --- Responsive Design --- */
+  @media (max-width: 992px) {
+    .logo {
+      height: 100px;
+      left: 20px;
+    }
+    nav {
+      top: 30px;
+      right: 20px;
+      gap: 20px;
+    }
+    section {
+      padding: 80px 40px;
+    }
+    .about-content-wrapper {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .logo {
+      height: 80px;
+      top: 20px;
+    }
+    nav {
+      top: 25px;
+      right: 15px;
+      gap: 15px;
+    }
+    nav a {
+      font-size: 0.9rem;
+      padding: 6px 10px;
+    }
+    .tagline h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+    }
+    section {
+      padding: 60px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      height: 60px;
+      top: 15px;
+      left: 15px;
+    }
+    nav {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      top: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 5px;
+    }
+    nav a {
+      font-size: 0.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="slideshow">
+  <div class="slides">
+    <div class="slide active"><img src="images/Theatre1.jpg" alt="Operating theatre 1"></div>
+    <div class="slide"><img src="images/Theatre2.jpg" alt="Operating theatre 2"></div>
+    <div class="slide"><img src="images/Theatre3.jpg" alt="Operating theatre 3"></div>
+  </div>
+
+  <img src="images/1234.png" alt="Amizen Logo" class="logo">
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#about">About us</a>
+    <a href="#products">Products</a>
+    <a href="#contacts">
+      <img src="images/contact.jpg" alt="Contacts" class="nav-contact-img">
+    </a>
+  </nav>
+
+  <div class="tagline">
+    <h1>Amicable Innovation Technology</h1>
+    <p>Precision devices • Trusted supply • Patient-first solutions</p>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p class="intro-text">
+    Amizen Medical Solutions is a dedicated team player in the medical industry, committed to providing high-quality medical devices that support seamless medical procedures in theatres. Recognizing the industry's challenges with substandard quality, we have stepped in to address these obstacles and ensure that patients receive the best possible care. At Amizen, we understand that patients in critical conditions deserve exceptional service.
+  </p>
+
+  <div class="quote-box">
+    <p>
+      "We are aware that some patients lose their lives due to the lack of quality devices in hospitals. This drives our mission to prioritize patient health and ensure the consistent availability of necessary equipment for theatre procedures."
+    </p>
+  </div>
+
+  <div class="about-content-wrapper">
+    <div class="about-card">
+      <h3><i class="fas fa-history"></i> Our Story</h3>
+      <p>
+        Founded by Kamokgelo Mashifane and Lwazi Kohlase, Amizen Medical Solutions is driven by a passion to save lives and contribute to the eradication of poverty in South Africa. Our team is committed to making a positive impact in the healthcare sector.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3><i class="fas fa-eye"></i> Vision</h3>
+      <p>
+        Our vision is to provide quality medical devices and consumables at affordable rates, addressing the shortages and hazards associated with outdated equipment. We envision expanding our reach to East, Central, and West Africa, with a long-term goal of establishing children's hospitals across South Africa and beyond. To achieve this vision, we will explore funding opportunities abroad.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3><i class="fas fa-bullseye"></i> Mission</h3>
+      <p>
+        Amizen's mission is to service state-owned hospitals in South Africa, with a long-term plan to penetrate the private sector and expand into Africa. Our 25-year plan is focused on solving the problems that hinder growth in health facilities, ultimately curbing the healthcare challenges faced by our communities. We are committed to delivering high-quality medical devices, consumables, and disposables that support the healthcare sector's growth and development.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Products</h2>
+  <p>We offer a comprehensive range of medical devices and consumables. Our portfolio includes advanced surgical instruments, diagnostic equipment, and sterile disposables. Each product is meticulously selected to meet the highest standards of safety, efficacy, and performance, ensuring that medical teams have the best tools at their disposal.</p>
+</section>
+
+<section id="contacts">
+  <h2>Contact Us</h2>
+  <p>We are here to assist you with any inquiries about our products or services. Please feel free to reach out to us through the details below. Our team is ready to provide expert advice and support to meet your needs.</p>
+  <div class="contact-info">
+    <a href="mailto:info@AmizenMed.co.za">
+      <i class="fas fa-envelope"></i> info@AmizenMed.co.za
+    </a>
+    <a href="tel:+27119682372">
+      <i class="fas fa-phone"></i> (011) 968 2372
+    </a>
+  </div>
+  <img src="images/contact.jpg" alt="Contact" class="contact-img">
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+setInterval(() => {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}, 3000);
+</script>
+
+</body>
+</html>
